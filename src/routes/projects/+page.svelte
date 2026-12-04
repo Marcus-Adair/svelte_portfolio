@@ -9,8 +9,11 @@
 	import svelte2048pic from '$lib/assets/svelte_2048_pic.png';
 	import tweakcnClonePic from '$lib/assets/tweakcn_clone_pic.png'
 	import easyScrumPic from '$lib/assets/easy-scrum_pic.png';
-	import vvsbPic from '$lib/assets/vvsb_site_screenshot.png';
+	import vvsbPic from '$lib/assets/vvsb_website_screenshot.png';
 	import starterPic from '$lib/assets/starter_template_svelte_screenshot.png';
+	import hyphenatePic from '$lib/assets/hyphenateScreenshot.png';
+
+	import covenantPic from '$lib/assets/covenantHeroPhoto.png';
 
 	import Link from '$lib/components/link.svelte';
 	import ProjectCard from './components/projectCard.svelte';
@@ -20,6 +23,8 @@
 	import { PAGE_ENTER_DELAY } from '$lib/consts/style';
 	import { mode } from 'mode-watcher';
 
+	let covenantDiv: HTMLDivElement;
+	let hyphenateDiv: HTMLDivElement;
 	let starterDiv: HTMLDivElement;
 	let vvsbDiv: HTMLDivElement;
 	let easyScrumDiv: HTMLDivElement;
@@ -43,10 +48,12 @@
 
 		// TODO: engineer this better so order is dynamic based on the ProjectCard order
 		const tl = gsap.timeline({ delay: PAGE_ENTER_DELAY });
-		tl.from(starterDiv, ANIM);
+		tl.from(covenantDiv, ANIM);
 		tl.from(vvsbDiv, ANIM);
-		tl.from(easyScrumDiv, ANIM);
+		tl.from(hyphenateDiv, ANIM);
+		tl.from(starterDiv, ANIM);
 		tl.from(portfolioDiv, ANIM, OVERLAP);
+		tl.from(easyScrumDiv, ANIM);
 		tl.from(svelte2048Div, ANIM, OVERLAP);
 		tl.from(tweakcnCloneDiv, ANIM, OVERLAP);
 		tl.from(odfDiv, ANIM, OVERLAP);
@@ -71,30 +78,40 @@
 
 		<div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
 			<ProjectCard
+				bind:divElt={covenantDiv}
+				title='Covenant Website'
+				url="https://www.covenant.com/"
+				src={covenantPic}
+				alt="covenant_pic"
+				description="A marketing website for a rocket company; I lead and did most of development on this website for my job at Reform Collective. This was an awesome project to work on that involved complex scrub animations, WebGL animations, had an amazing design overall, and I think has a very polished implementation with performant mobile animations."
+			/>
+
+			<ProjectCard
+				bind:divElt={vvsbDiv}
+				title='VV-SB Website'
+				url="https://vvsbwebsite-production.up.railway.app/"
+				src={vvsbPic}
+				alt="vvsb_site_pic"
+				description="A full-stack, production website for Vs Vbove So Below Presents (VV-SB), an SLC-based EDM even company - launching soon, fully designed and developed by me. Features a merch storefront, an API and a PostgreSQL database, S3 for photo storage, polished web animations, a custom CMS of sorts, and more. Later in development I started a v2 version using my custom, responsive starter template to up-grade the front-end (along with improved design)."
+			/>
+
+
+			<ProjectCard
+				bind:divElt={hyphenateDiv}
+				title='Hyphenate Website'
+				url="https://hyphenate.ai/platform"
+				src={hyphenatePic}
+				alt="hyphenate_pic"
+				description="A marketing website for an AI Finance company I contributed to and built for my job at Reform Collective. I did not make the home page but did build the Platform page (shown in the picture and linked), most of the CMS-driven Knowledge Hub (a blog), the About page, and more. The back-end CMS architecture involved dynamic forms involving third-party marketing integrations and other technical work."
+			/>
+
+			<ProjectCard
 				bind:divElt={starterDiv}
 				title='Creative Dev Starter Template'
 				url="https://github.com/Marcus-Adair/starter_template_svelte"
 				src={starterPic}
 				alt="starter_template_pic"
-				description="A front-end-focused starter template (SvelteKit) with a custom-built responsive scaling system (vw-based) and Capsize CSS for precise typography (zero runtime cost - all transforms happen at build time). This template enables pixel-perfect UIs for consistent design-matching across screen sizes. Other advanced features included."
-			/>
-
-			<ProjectCard
-				bind:divElt={vvsbDiv}
-				title='VVSB Website'
-				url="https://vvsbsite-production.up.railway.app/"
-				src={vvsbPic}
-				alt="vvsb_site_pic"
-				description="A full-stack, production website for Vs Vbove So Below (VVSB), an SLC-based EDM even company - still in-progress but launching soon. Features a merch storefront, an API and a PostgreSQL database, S3 for photo storage, polished web animations, and more."
-			/>
-
-			<ProjectCard
-				bind:divElt={easyScrumDiv}
-				title='Easy-Scrum'
-				url="https://easyscrum.net"
-				src={easyScrumPic}
-				alt="easy_scrum_pic"
-				description="A lightweight scrum board app I built. Create sessions, add color-coded boards and task notes, and collaborate with comments. Built with SvelteKit, Tailwind CSS, Drizzle, and shadcn-svelte. Uses Supabase for a production database and deployed with Railway."
+				description="My own front-end-focused starter template (SvelteKit) with a custom-built responsive scaling system (vw-based) and Capsize CSS for precise typography (zero runtime cost - all transforms happen at build time). This template enables pixel-perfect UIs for consistent design-matching across screen sizes. Other advanced features included."
 			/>
 
 			<ProjectCard
@@ -104,6 +121,15 @@
 				src={mode.current === "light" ? portfolioPicV3Dark : portfolioPicV3}
 				alt="portfolio_visual"
 				description="My evolving personal website and dev portfolio. This site serves to showcase my skills and experience, and to also be a playground for me to program fun stuff. Built with TypeScript, SvelteKit, Tailwind, GSAP, and more."
+			/>
+
+			<ProjectCard
+				bind:divElt={easyScrumDiv}
+				title='Easy-Scrum'
+				url="https://easyscrum.net"
+				src={easyScrumPic}
+				alt="easy_scrum_pic"
+				description="A lightweight scrum board app I built. Create sessions, add color-coded boards and task notes, and collaborate with comments. Built with SvelteKit, Tailwind CSS, Drizzle, and shadcn-svelte. Uses Supabase for a production database and deployed with Railway."
 			/>
 
 			<ProjectCard
@@ -123,7 +149,6 @@
 				alt="tweakcn_clone_pic"
 				description="I built a clone of the front-end dashboard for tweakcn.com using TypeScript, Svelte, shadcn-svelte, TailWind CSS, and GSAP. Challenges included the various animations and advanced, animated theme switcher. Based on an older version of the website"
 			/>
-
 
 			<ProjectCard
 				bind:divElt={odfDiv}
